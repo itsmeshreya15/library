@@ -2,6 +2,8 @@
 
 A beginner-friendly library management project built with Node.js, Express, and plain HTML/CSS/JavaScript.
 
+**Live demo:** [https://library-xdel.onrender.com](https://library-xdel.onrender.com)
+
 ## Features
 
 - Add books with title, author, and number of copies
