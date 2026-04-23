@@ -5,8 +5,11 @@ const crypto = require("crypto");
 
 const app = express();
 const BASE_PORT = Number(process.env.PORT) || 3000;
+const hasFixedPort = Boolean(process.env.PORT);
 
-const DATA_DIR = path.join(__dirname, "..", "data");
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.join(__dirname, "..", "data");
 const DATA_FILE = path.join(DATA_DIR, "store.json");
 
 app.use(express.json());
@@ -185,12 +188,14 @@ app.post("/api/return", async (req, res) => {
 });
 
 function startServer(port, attemptsLeft = 10) {
-  const server = app.listen(port, () => {
-    console.log(`Library Management System running at http://localhost:${port}`);
+  const server = app.listen(port, "0.0.0.0", () => {
+    const where = process.env.RENDER_EXTERNAL_URL || `http://localhost:${port}`;
+    console.log(`Library Management System listening on port ${port}`);
+    console.log(`Open: ${where}`);
   });
 
   server.on("error", (error) => {
-    if (error.code === "EADDRINUSE" && attemptsLeft > 0) {
+    if (error.code === "EADDRINUSE" && !hasFixedPort && attemptsLeft > 0) {
       console.log(`Port ${port} is busy. Trying port ${port + 1}...`);
       startServer(port + 1, attemptsLeft - 1);
       return;

@@ -1,0 +1,12 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Connect this repo in Render → New → Blueprint (or create Web Service manually).
+
+services:
+  - type: web
+    name: library-management-system
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
