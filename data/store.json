@@ -1,0 +1,22 @@
+{
+  "books": [
+    {
+      "id": "60b8860e-3b3f-4197-8218-78fed9d18f06",
+      "title": "harry",
+      "author": "potter",
+      "totalCopies": 4,
+      "availableCopies": 4,
+      "createdAt": "2026-04-22T15:50:58.401Z"
+    }
+  ],
+  "loans": [
+    {
+      "id": "c0ac4268-0aea-4a14-b537-5ef0169a5043",
+      "bookId": "60b8860e-3b3f-4197-8218-78fed9d18f06",
+      "bookTitle": "harry",
+      "borrower": "shreya",
+      "borrowedAt": "2026-04-22T15:51:05.964Z",
+      "returnedAt": "2026-04-22T15:51:12.014Z"
+    }
+  ]
+}

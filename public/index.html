@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Library Management System</h1>
+
+      <section class="card">
+        <h2>Add New Book</h2>
+        <form id="book-form">
+          <input id="title" type="text" placeholder="Book title" required />
+          <input id="author" type="text" placeholder="Author" required />
+          <input id="copies" type="number" placeholder="Total copies" min="1" required />
+          <button type="submit">Add Book</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Borrow a Book</h2>
+        <form id="borrow-form">
+          <select id="book-select" required></select>
+          <input id="borrower" type="text" placeholder="Borrower name" required />
+          <input id="days" type="number" placeholder="Loan days (default 14)" min="1" />
+          <button type="submit">Borrow</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Books</h2>
+        <input id="search-input" type="text" placeholder="Search by title or author" />
+        <ul id="book-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Active Loans</h2>
+        <ul id="loan-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Loan History</h2>
+        <ul id="history-list"></ul>
+      </section>
+
+      <p id="message"></p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+  </html>
